@@ -1,0 +1,31 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # This is a pure server — it must not register itself as a client
+    # and must not fetch the registry from itself.
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    # Disable the protection mode that holds stale registrations during
+    # development. In production, set this back to true.
+    enable-self-preservation: false
+    # Evict unresponsive instances every 5 seconds during development
+    # so the registry stays accurate when services restart frequently.
+    eviction-interval-timer-in-ms: 5000
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    com.petconnect.eurekaserver: DEBUG
