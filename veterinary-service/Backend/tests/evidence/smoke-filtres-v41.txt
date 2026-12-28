@@ -1,0 +1,9 @@
+PASS Admin crée un vétérinaire avec ville et spécialité absentes des anciennes listes
+PASS Nouveau vétérinaire en première page des propriétaires
+PASS Filtres dynamiques de ville et spécialité combinés
+PASS Recherche par nom
+PASS Secrétaire peut ajouter une disponibilité au nouveau vétérinaire
+PASS Créneau visible chez le propriétaire
+PASS Modification synchronisée dans les filtres
+PASS Suppression synchronisée
+PASS Aucune erreur JavaScript non interceptée

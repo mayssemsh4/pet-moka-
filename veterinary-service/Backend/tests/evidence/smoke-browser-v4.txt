@@ -1,0 +1,10 @@
+PASS Secretary report form appears in selected card
+PASS Secretary reports and accepts a future appointment
+PASS Secretary creates booking through UI
+PASS Secretary adds range, edits and deletes slot
+PASS Owner reports inline and sees persisted update
+PASS Owner cancels booking
+PASS Owner has no reviews or notifications
+PASS Vet only has requested navigation and completed consultation details
+PASS Admin has no notifications
+PASS No uncaught browser errors

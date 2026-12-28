@@ -1,0 +1,10 @@
+PASS GET /actuator/health 200
+PASS GET /api/me 200
+PASS POST /api/veterinaires 201
+PASS POST /api/veterinaires 400
+PASS GET /api/veterinaires/1/disponibilites 200
+PASS POST /api/rendez-vous 503
+PASS POST /api/rendez-vous 201
+PASS PATCH /api/rendez-vous/1/confirmer 200
+PASS GET /api/rendez-vous/mine 200
+PASS integrated MS3 via actual Feign against MOCK user-service + H2; secretary token synthetic

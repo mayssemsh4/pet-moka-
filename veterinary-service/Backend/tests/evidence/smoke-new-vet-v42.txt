@@ -1,0 +1,10 @@
+PASS Profil existant sans créneau régénéré une fois à la migration démo
+PASS Admin crée le vétérinaire et son compte démo apparaît
+PASS Propriétaire réserve immédiatement le créneau initial
+PASS Secrétaire confirme un rendez-vous du nouveau vétérinaire
+PASS Planning transmis au nouveau vétérinaire
+PASS Nouveau vétérinaire voit son rendez-vous confirmé dans son propre compte
+PASS Le planning du nouveau vétérinaire est accessible
+PASS Génération de période sans doublon et sans écraser un RDV réservé
+PASS Le créneau réservé est absent pour les autres propriétaires
+PASS Aucune erreur JavaScript

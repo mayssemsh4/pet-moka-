@@ -1,0 +1,12 @@
+target/
+.env
+*.log
+*.mv.db
+*.trace.db
+.idea/
+*.iml
+backups/
+*.class
+*.jar
+.env.*
+!.env.example

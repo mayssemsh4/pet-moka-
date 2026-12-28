@@ -1,0 +1,6 @@
+PASS /actuator/health None 200
+PASS /actuator/info admin 200
+PASS /actuator/metrics admin 200
+PASS /actuator/metrics owner1 403
+PASS /actuator/info None 401
+PASS /v3/api-docs None 200

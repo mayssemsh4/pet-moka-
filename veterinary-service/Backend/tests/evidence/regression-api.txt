@@ -1,0 +1,70 @@
+200 GET / public
+200 GET /secretariat public
+PASS Secretary SPA route
+200 GET /admin public
+PASS Admin SPA route
+200 GET /api/veterinaires owner1
+PASS Profile fields exposed
+200 GET /api/veterinaires/1/disponibilites owner1
+201 POST /api/rendez-vous owner1
+PASS New booking pending
+409 POST /api/rendez-vous owner2
+403 PATCH /api/rendez-vous/16/confirmer vet1
+403 PATCH /api/rendez-vous/16/confirmer owner1
+200 GET /api/rendez-vous/mine vet1
+PASS Pending hidden from veterinarian
+200 GET /api/rendez-vous/mine secretary
+PASS Secretary sees pending
+403 GET /api/rendez-vous/16 vet1
+200 PATCH /api/rendez-vous/16/confirmer secretary
+PASS Secretary confirms booking
+200 GET /api/rendez-vous/mine vet1
+PASS Confirmed appears in veterinarian dashboard
+200 GET /api/rendez-vous/mine vet2
+PASS Other doctor cannot see record
+403 POST /api/planning/envoyer vet1
+200 POST /api/planning/envoyer secretary
+PASS Planning publication persisted
+200 GET /api/rendez-vous/mine vet1
+PASS Doctor sees sent planning
+403 GET /api/historique-medical secretary
+200 GET /api/historique-medical owner1
+403 GET /api/consultations/1 secretary
+403 GET /api/admin/statistiques owner1
+403 GET /api/admin/statistiques secretary
+200 GET /api/admin/statistiques admin
+PASS Admin aggregates consistent
+200 GET /api/veterinaires/1/disponibilites owner1
+200 PATCH /api/rendez-vous/16/reporter secretary
+PASS Rescheduling revokes prior approval/publication
+200 PATCH /api/rendez-vous/16/annuler secretary
+200 GET /api/veterinaires/1/disponibilites owner1
+PASS Cancellation releases slot
+200 GET /consultations public
+PASS Consultations SPA route
+200 GET /v3/api-docs public
+PASS Review and notification endpoints removed
+201 POST /api/veterinaires/1/disponibilites/plage secretary
+PASS Range adds nine free slots and preserves six existing slots
+201 POST /api/veterinaires/1/disponibilites/plage secretary
+PASS Range is idempotent
+200 GET /api/veterinaires/1/disponibilites?date=2026-12-29 secretary
+409 PUT /api/disponibilites/856 secretary
+200 PUT /api/disponibilites/856 secretary
+PASS Secretary edits slot
+204 DELETE /api/disponibilites/856 secretary
+200 GET /api/veterinaires/1/disponibilites?date=2026-12-29 secretary
+PASS Secretary deletes slot
+403 POST /api/rendez-vous owner1
+201 POST /api/rendez-vous secretary
+PASS Secretary books and confirms for owner
+200 GET /api/rendez-vous/mine owner2
+PASS Owner sees secretary booking
+200 GET /api/rendez-vous/mine vet1
+PASS Vet sees secretary booking
+200 PATCH /api/rendez-vous/17/annuler owner2
+403 POST /api/veterinaires secretary
+201 POST /api/veterinaires admin
+200 PUT /api/veterinaires/11 admin
+204 DELETE /api/veterinaires/11 admin
+PASS 69 checks

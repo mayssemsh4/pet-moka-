@@ -1,0 +1,2 @@
+Compilation ECJ cible Java 17 : OK
+Build Angular 19 : OK

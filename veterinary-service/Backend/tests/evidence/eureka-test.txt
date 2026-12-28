@@ -1,0 +1,3 @@
+PASS actual Eureka registry VETERINARY-SERVICE UP
+PASS heartbeat renewal
+PASS graceful shutdown unregister

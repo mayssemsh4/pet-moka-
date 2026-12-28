@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-zygote']});
+ const p=await browser.newPage({viewport:{width:1440,height:900}});const base='http://127.0.0.1:18084';const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());const ok=x=>console.log('PASS '+x);
+ await p.goto(base);await p.locator('header select').waitFor();
+ const role=async(id,heading)=>{await p.locator('header select option').filter({hasText:id==='ons-test-v42'?'Dr. Test Nouveau':id==='owner1'?'Propriétaire · Luna':id==='owner2'?'Propriétaire · Milo':id==='secretary'?'Secrétaire':id==='admin'?'Administrateur':id}).first().waitFor({state:'attached'});const opt=await p.locator('header select option').evaluateAll((opts,id)=>opts.find(o=>o.value.endsWith(': '+id)||o.value===id)?.value,id);assert(opt,id);await p.locator('header select').selectOption(opt);await p.getByRole('heading',{name:heading,exact:true}).waitFor();};
+ await p.locator('.vet-card').filter({hasText:'Dr. Ancien Sans Planning'}).waitFor();
+ await p.locator('.vet-card').filter({hasText:'Dr. Ancien Sans Planning'}).getByRole('button',{name:'Prendre rendez-vous'}).click();await p.locator('.slot-grid .slot').getByText('09:00').waitFor();ok('Profil existant sans créneau régénéré une fois à la migration démo');
+ await role('admin','Tableau de bord administrateur');
+ const data={nom:'Dr. Test Nouveau',specialite:'Cardiologie animale',telephone:'00000000',adresse:'Adresse test',ville:'Kairouan',email:'test@example.invalid',description:'Profil de test',compteId:'ons-test-v42'};
+ for(const [k,v] of Object.entries(data))await p.locator('[formcontrolname='+k+']').fill(v);
+ assert.equal(await p.locator('[formcontrolname=planningInitial]').isChecked(),true);
+ await p.getByRole('button',{name:'Enregistrer',exact:true}).click();await p.getByText(/profil ajouté et visible/).waitFor();await p.locator('header select option').filter({hasText:data.nom}).waitFor({state:'attached'});ok('Admin crée le vétérinaire et son compte démo apparaît');
+ await role('owner1','Rendez-vous vétérinaire');await p.locator('.vet-card').first().getByRole('heading',{name:data.nom}).waitFor();await p.locator('.slot-grid .slot').getByText('09:00').click();await p.locator('[formcontrolname=motif]').fill('Test parcours nouveau vétérinaire');await p.getByRole('button',{name:'Envoyer la demande'}).click();await p.getByText(/réservé. En attente de validation/).waitFor();ok('Propriétaire réserve immédiatement le créneau initial');
+ await role('secretary','Secrétariat vétérinaire');
+ const card=p.locator('.appointment-card').filter({hasText:'Test parcours nouveau vétérinaire'});await card.getByRole('button',{name:'Accepter',exact:true}).click();await card.getByText('Rendez-vous accepté.').waitFor();ok('Secrétaire confirme un rendez-vous du nouveau vétérinaire');
+ const pub=p.locator('.dispatch select');const vOpt=await pub.locator('option').filter({hasText:data.nom}).getAttribute('value');await pub.selectOption(vOpt);await p.getByRole('button',{name:'Envoyer le planning'}).click();await p.getByText('1 rendez-vous transmis.').waitFor();ok('Planning transmis au nouveau vétérinaire');
+ await role('ons-test-v42','Tableau de bord vétérinaire');await p.locator('.appointment-card').filter({hasText:'Test parcours nouveau vétérinaire'}).getByText('Planning transmis').waitFor();ok('Nouveau vétérinaire voit son rendez-vous confirmé dans son propre compte');
+ await p.getByRole('link',{name:'Planning',exact:true}).click();await p.getByRole('heading',{name:data.nom,exact:true}).waitFor();await p.getByText('Test parcours nouveau vétérinaire').waitFor();ok('Le planning du nouveau vétérinaire est accessible');
+ await role('secretary','Secrétariat vétérinaire');await p.getByRole('link',{name:'Disponibilités',exact:true}).click();const select=p.locator('main select');await select.selectOption(await select.locator('option').filter({hasText:data.nom}).getAttribute('value'));await p.getByRole('button',{name:'Générer 14 jours (09:00 – 12:00)'}).click();await p.getByText('0 créneau(x) ajouté(s), 84 déjà existant(s) ou chevauchant(s).').waitFor();ok('Génération de période sans doublon et sans écraser un RDV réservé');
+ await role('owner2','Rendez-vous vétérinaire');await p.locator('.vet-card').first().getByRole('heading',{name:data.nom}).waitFor();await p.locator('.slot-grid .slot').getByText('09:30').waitFor();assert.equal(await p.locator('.slot-grid .slot').getByText('09:00',{exact:true}).count(),0);ok('Le créneau réservé est absent pour les autres propriétaires');
+ assert.deepEqual(errors,[]);ok('Aucune erreur JavaScript');await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

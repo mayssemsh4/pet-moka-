@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: "${DB_URL:jdbc:mariadb://localhost:3306/petconnect_veterinary.}"
+    driver-class-name: org.mariadb.jdbc.Driver
+    username: "${DB_USER:petconnect}"
+    password: "${DB_PASSWORD:}"
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema-xampp-v2.sql
+  jpa:
+    hibernate:
+      ddl-auto: none
+server:
+  address: 127.0.0.1
+eureka:
+  client:
+    enabled: false

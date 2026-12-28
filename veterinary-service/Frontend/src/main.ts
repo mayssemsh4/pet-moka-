@@ -1,0 +1,10 @@
+import {registerLocaleData} from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+registerLocaleData(localeFr);
+import {bootstrapApplication} from '@angular/platform-browser';
+import {provideRouter} from '@angular/router';
+import {provideHttpClient,withInterceptors} from '@angular/common/http';
+import {AppComponent} from './app/app.component';
+import {routes} from './app/features/veterinary/veterinary.routes';
+import {authInterceptor} from './app/features/veterinary/services/api';
+bootstrapApplication(AppComponent,{providers:[provideRouter(routes),provideHttpClient(withInterceptors([authInterceptor]))]}).catch(console.error);

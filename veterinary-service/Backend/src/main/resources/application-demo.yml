@@ -1,0 +1,4 @@
+# Demo intentionally independent from the user-service; dummy accounts only.
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}

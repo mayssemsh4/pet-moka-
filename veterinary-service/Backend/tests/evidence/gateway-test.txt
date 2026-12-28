@@ -1,0 +1,8 @@
+PASS GET /api/veterinary/veterinaires 200
+PASS GET /api/veterinary/me 200
+PASS GET /api/veterinary/veterinaires 401
+PASS GET /api/veterinary/admin/statistiques 403
+PASS GET /api/veterinary/admin/statistiques 200
+PASS GET /actuator/health 404
+PASS OPTIONS /api/veterinary/veterinaires 200
+PASS route lb:// via static discovery, path rewrite, JWT forwarding, CORS; Eureka not used in this test

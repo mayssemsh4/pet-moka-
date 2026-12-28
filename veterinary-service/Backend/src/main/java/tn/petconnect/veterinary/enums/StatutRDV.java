@@ -1,0 +1,1 @@
+package tn.petconnect.veterinary.enums; public enum StatutRDV {EN_ATTENTE, CONFIRME, ANNULE, TERMINE}
