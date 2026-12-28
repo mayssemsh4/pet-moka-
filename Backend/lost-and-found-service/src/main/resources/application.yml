@@ -26,7 +26,7 @@ spring:
       max-file-size: 5MB
       max-request-size: 25MB
 
-# ── JWT – must share the exact same secret as the User Service ───────────────
+# ── JWT ───────────────────────────────────────────────────────────────────────
 jwt:
   secret: ${JWT_SECRET:4d8f3a2b1c6e9f0d7a4b2c5e8f1d3a6b9c2e5f8a1d4b7c0e3f6a9b2c5d8e1f4}
   expiration-ms: 86400000
@@ -35,6 +35,14 @@ jwt:
 storage:
   upload-dir: ${UPLOAD_DIR:./uploads/photos}
   base-url: ${BASE_URL:http://localhost:8082}
+
+# ── Eureka Client ─────────────────────────────────────────────────────────────
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
 
 # ── Springdoc / Swagger UI ────────────────────────────────────────────────────
 springdoc:
