@@ -9,8 +9,11 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.List;
 
 /**
- * Allows the Angular dev server (localhost:4200) to call the User Service.
- * Add additional origins here if you deploy the frontend elsewhere.
+ * CORS is handled centrally by the API Gateway.
+ * This service allows all origins so it does not block requests forwarded
+ * by the gateway. The gateway's globalcors config is what the browser
+ * actually sees — this service is never called directly by the browser
+ * in production.
  */
 @Configuration
 public class CorsConfig {
@@ -18,26 +21,10 @@ public class CorsConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-
-        // Permitted origins — add production URL here when you deploy
-        config.setAllowedOrigins(List.of("http://localhost:4200"));
-
-        // Standard HTTP methods used by the Angular app
+        config.setAllowedOriginPatterns(List.of("*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-
-        // Allow the Authorization header so the JWT interceptor works,
-        // plus Content-Type for JSON request bodies
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-
-        // Expose the Authorization header to the browser if needed
-        config.setExposedHeaders(List.of("Authorization"));
-
-        // Required for requests that carry credentials (the Bearer token)
+        config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
-
-        // Cache the preflight response for 1 hour to reduce OPTIONS round-trips
-        config.setMaxAge(3600L);
-
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
