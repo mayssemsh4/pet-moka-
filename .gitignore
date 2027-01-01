@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Build output and downloaded libraries
+target/
+node_modules/
+dist/
+.angular/
+
+# IDE and local tool settings
+.idea/
+*.iml
+.claude/
+
+# Logs
+*.log
+mvn-out.txt
+mvn-err.txt
+build-output.txt
+
+# Uploaded photos and local test data
+uploads/
+test-user.example.json
